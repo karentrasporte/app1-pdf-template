@@ -14,18 +14,24 @@ for index, row in df.iterrows():
     pdf.line(10,21,200,21)
 
     # Set footer
-    pdf.ln(265)
     pdf.set_font("Times", size=12, style='I')
     pdf.set_text_color(180,180,180)
     pdf.cell(w=0, h=10, txt=row["Topic"], ln=1, align="R")
 
+    for i in range(20, 290, 10):
+        print(i)
+        pdf.line(10, i, 200, i)
+
     for i in range(row["Pages"]-1):
         pdf.add_page()
         # Set footer
-        pdf.ln(277)
         pdf.set_font("Times", size=12, style='I')
         pdf.set_text_color(180,180,180)
         pdf.cell(w=0, h=10, txt=row["Topic"], ln=1, align="R")
+
+        for x in range(20, 290, 10):
+            print(i)
+            pdf.line(10, x, 200, x)
 
 
 pdf.output("output.pdf")
